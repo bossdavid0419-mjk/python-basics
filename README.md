@@ -4,7 +4,7 @@
 > 매일 **개념 정리 노트**와 **직접 푼 실습 코드**를 함께 남기고 있습니다.
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Study Days](https://img.shields.io/badge/학습일-Day%2012-success?style=flat-square)
+![Study Days](https://img.shields.io/badge/학습일-Day%2016-success?style=flat-square)
 ![Last Commit](https://img.shields.io/github/last-commit/bossdavid0419-mjk/python-basics?style=flat-square)
 
 <br>
@@ -25,6 +25,10 @@
 | 10 | 예외 처리 | `try`/`except`, `ValueError`, `FileNotFoundError`, `OSError` | [📝](./notes/day10.md) | [💻](./practice/day_08) |
 | 11 | 함수로 코드 정리 | 매개변수·반환값, `None`, 중복 코드를 함수로 분리 | [📝](./notes/day11.md) | [💻](./practice/day_11) |
 | 12 | 필터와 검색 | 리스트 컴프리헨션, 문자열 `in`, 완료/미완료 필터 | [📝](./notes/day12.md) | [💻](./practice/day_12) |
+| 13 | 튜플·세트와 클래스 기초 | 튜플 언패킹, `set()`, `class`, `__init__`, `self`, `__str__` | [📝](./notes/day13.md) | [💻](./practice/day_13) |
+| 14 | **⭐ 미니 프로젝트 v2** | 할 일 관리 프로그램을 클래스로 (`Task`, `TodoList`, 메서드) | [📝](./notes/day14.md) | [💻](./practice/day_14) |
+| 15 | JSON 저장 | `json.dump()`/`json.load()`, `to_dict()`, `JSONDecodeError`, `KeyError` | [📝](./notes/day15.md) | [💻](./practice/day_15) |
+| 16 | 모듈과 가상환경 | `import`, `if __name__ == "__main__"`, `pathlib.Path`, `uv` | [📝](./notes/day16.md) | [💻](./practice/day_16) |
 
 <br>
 
@@ -41,6 +45,22 @@
 
 ```bash
 python practice/day_08/day08_todo.py
+```
+
+<br>
+
+## ⭐ 미니 프로젝트: 할 일 관리 프로그램 v2
+
+v1을 클래스와 JSON, 모듈로 다시 만든 버전입니다. *(Day 14~16)*
+
+- 🧱 **클래스로 정리:** 할 일 하나는 `Task`, 목록 전체는 `TodoList`가 맡고, 메뉴 함수는 입력·출력만 담당 *(Day 14)*
+- 💾 **JSON 저장:** `todos_v2.json`에 저장하고 불러와서, 제목에 `|`가 들어가도 할 일이 사라지지 않음 *(Day 15)*
+- 🛡 **예외 처리:** 저장 파일이 없으면 새로 시작(`FileNotFoundError`), 파일이 깨졌으면 안내 후 새로 시작(`json.JSONDecodeError`), 키가 빠진 할 일은 건너뛰기(`KeyError`)
+- 🗂 **모듈로 분리:** `models.py`(Task·TodoList) · `storage.py`(저장·불러오기) · `main.py`(메뉴) *(Day 16)*
+- 📍 **저장 위치 고정:** `Path(__file__).parent`로 어느 폴더에서 실행해도 같은 파일을 사용
+
+```bash
+python practice/todo_app/main.py
 ```
 
 <br>
