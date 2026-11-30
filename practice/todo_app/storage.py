@@ -1,24 +1,23 @@
+import json
+from models import dict_to_task, TodoList
+
 from pathlib import Path
 
 DATA_FILE = Path(__file__).parent / "todos_v2.json"
 
-import json
-
-from models import dict_to_task, TodoList
-
-def save_todos(todo_list):
+def save_todos(todo_list, path=DATA_FILE):
     try:
          data = [task.to_dict() for task in todo_list.tasks]
-         with open(DATA_FILE, "w", encoding="utf-8") as file:
+         with open(path, "w", encoding="utf-8") as file:
             json.dump(data, file, ensure_ascii=False, indent=4)
     except OSError:
         print("할 일을 저장하는 데 실패했습니다.")
 
-def load_todos():
+def load_todos(path=DATA_FILE):
     todo_list = TodoList()
 
     try:    # try 안에서 그 오류가 나면 except 코드를 대신 실행한다
-        with open(DATA_FILE, "r", encoding="utf-8") as file:
+        with open(path, "r", encoding="utf-8") as file:
             data = json.load(file)
 
             for item in data:
